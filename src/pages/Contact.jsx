@@ -1,5 +1,18 @@
 import { useState } from "react";
 
+/**
+ * Contact page: message form + FAQ.
+ *
+ *   <Contact onSubmit={async ({ name, email, message }) => { ... }} />
+ *
+ * onSubmit is optional. Without it, the form opens the visitor's email app
+ * with the message prefilled, so it works with no backend.
+ * Needs Tailwind. Styled to match the Experience page.
+ */
+
+const EMAIL = "luciferevents1@gmail.com";
+const INSTAGRAM = { handle: "@lucifer.events", href: "https://instagram.com" };
+
 const FAQS = [
   {
     question: "What is LAST WARNING?",
@@ -33,202 +46,196 @@ const FAQS = [
   },
 ];
 
-function SendIcon({ className = "h-4 w-4" }) {
+const HEAD = { fontFamily: "'Rubik Wet Paint', cursive" };
+const EASE = "ease-[cubic-bezier(.22,1,.36,1)]";
+const FIELD =
+  "w-full border border-white/10 bg-black/40 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition-colors duration-300 hover:border-white/20 focus:border-red-500 focus-visible:ring-1 focus-visible:ring-red-500";
+
+function Icon({ children, className = "h-5 w-5" }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="m22 2-7 20-4-9-9-4Z" />
-      <path d="M22 2 11 13" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      {children}
     </svg>
   );
 }
 
-export default function Contact() {
-  const [openIndex, setOpenIndex] = useState(null);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+function Channel({ href, icon, label, value, external }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      className="group flex items-center gap-4 px-5 py-4 outline-none transition-colors duration-300 hover:bg-white/[0.03] focus-visible:bg-white/[0.05] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-red-400"
+    >
+      <span className="text-red-400">{icon}</span>
+      <span className="min-w-0">
+        <span className="block text-xs text-zinc-500">{label}</span>
+        <span className="block truncate text-sm font-medium text-zinc-100">{value}</span>
+      </span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`ml-auto h-4 w-4 shrink-0 text-zinc-600 transition-[transform,color] duration-500 ${EASE} group-hover:translate-x-0.5 group-hover:text-red-400`} aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+  );
+}
 
-  const handleSubmit = (e) => {
+export default function Contact({ onSubmit }) {
+  const [openIndex, setOpenIndex] = useState(0);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+
+  const update = (key) => (e) => {
+    if (status !== "idle") setStatus("idle");
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
-    setSent(true);
-    setForm({ name: "", email: "", message: "" });
+    setStatus("sending");
+    try {
+      if (onSubmit) {
+        await onSubmit({ ...form });
+      } else {
+        const subject = encodeURIComponent(`Message from ${form.name.trim()}`);
+        const body = encodeURIComponent(`${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`);
+        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+      }
+      setStatus("sent");
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
-    <div className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6">
-      {/* Header */}
-      <div className="text-center">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-900/60 bg-red-950/30 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.26em] text-red-400">
-          <span className="h-1.5 w-1.5 rotate-45 bg-red-500" aria-hidden="true" />
-          <span>SEND A SIGNAL</span>
-        </div>
+    <div className="relative z-10 text-zinc-200">
+      <style>{`
+        @import url("https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap");
+        @keyframes ctFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .ct-fade { opacity: 0; animation: ctFade 1s cubic-bezier(.22,1,.36,1) forwards; }
+        @media (prefers-reduced-motion: reduce) { .ct-fade { opacity: 1; animation: none; } }
+      `}</style>
 
-        <h1
-          className="text-4xl uppercase tracking-wide text-[#e85d66] drop-shadow-[0_0_24px_rgba(220,38,38,0.3)] sm:text-5xl md:text-6xl"
-          style={{ fontFamily: "'Rubik Wet Paint', cursive" }}
-        >
-          SPEAK WITH THE LIVING
-        </h1>
+      {/* Static ambient glow, same as the Experience page */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{ background: "radial-gradient(60% 40% at 15% 8%, rgba(185,28,28,.2), transparent 70%), radial-gradient(50% 35% at 90% 70%, rgba(127,29,29,.18), transparent 70%)" }}
+      />
 
-        <p className="mx-auto mt-3 max-w-lg text-sm text-zinc-400">
-          Questions from beyond? The living are here to help.
-        </p>
-      </div>
-
-      {/* Main 2-column grid */}
-      <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-        {/* Left: Social/Email cards + Message form */}
-        <div className="space-y-5 lg:col-span-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-            {/* Instagram */}
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3.5 rounded-2xl border border-red-950/60 bg-[#0d0607]/85 p-4 backdrop-blur-sm transition-colors hover:border-red-800/70"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white shadow-md">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </div>
-              <div className="min-w-0">
-                <p className="text-[11px] text-zinc-400">Follow us</p>
-                <p className="truncate text-xs font-semibold text-zinc-100">@lucifer.events</p>
-              </div>
-            </a>
-
-            {/* Email */}
-            <a
-              href="mailto:luciferevents1@gmail.com"
-              className="flex items-center gap-3.5 rounded-2xl border border-red-950/60 bg-[#0d0607]/85 p-4 backdrop-blur-sm transition-colors hover:border-red-800/70"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-800/60 bg-red-950/70 text-red-400">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </div>
-              <div className="min-w-0">
-                <p className="text-[11px] text-zinc-400">Email us</p>
-                <p className="whitespace-nowrap text-xs font-semibold text-zinc-100">luciferevents1@gmail.com</p>
-              </div>
-            </a>
-          </div>
-
-          {/* Send a Message Card */}
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-2xl border border-red-950/60 bg-[#0d0607]/85 p-6 backdrop-blur-sm"
+      <div className="mx-auto max-w-5xl px-4 pb-28 pt-16 sm:px-6">
+        {/* Header */}
+        <header className="text-center">
+          <p className="ct-fade text-sm font-medium text-red-400">Get in touch</p>
+          <h1
+            className="ct-fade mt-4 text-4xl leading-[1.15] tracking-wide text-[#ef6a73] drop-shadow-[0_0_30px_rgba(220,38,38,.4)] sm:text-5xl md:text-6xl"
+            style={{ ...HEAD, animationDelay: "100ms" }}
           >
-            <h2 className="flex items-center gap-2.5 text-base font-bold text-zinc-100">
-              <SendIcon className="h-4 w-4 text-red-500" />
-              <span>Send a Message</span>
-            </h2>
+            Speak with the living
+          </h1>
+          <p className="ct-fade mx-auto mt-5 max-w-md text-base leading-relaxed text-zinc-400" style={{ animationDelay: "250ms" }}>
+            Questions about passes, the night or your booking? Send us a message and we'll get back to you.
+          </p>
+        </header>
 
-            <div className="mt-5 space-y-3.5">
-              <input
-                type="text"
-                required
-                placeholder="Your Name"
-                value={form.name}
-                onChange={(e) => {
-                  setSent(false);
-                  setForm({ ...form, name: e.target.value });
-                }}
-                className="w-full rounded-xl border border-red-950/70 bg-black/60 px-4 py-3 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors focus:border-red-700"
+        <div className="ct-fade mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14" style={{ animationDelay: "400ms" }}>
+          {/* Left: contact + form */}
+          <section aria-labelledby="msg-title">
+            <h2 id="msg-title" className="text-2xl text-zinc-100 sm:text-3xl" style={HEAD}>Send a message</h2>
+
+            <div className="mt-6 divide-y divide-white/10 border border-white/10 bg-black/30">
+              <Channel
+                href={`mailto:${EMAIL}`}
+                label="Email"
+                value={EMAIL}
+                icon={<Icon><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></Icon>}
               />
-              <input
-                type="email"
-                required
-                placeholder="Your Email"
-                value={form.email}
-                onChange={(e) => {
-                  setSent(false);
-                  setForm({ ...form, email: e.target.value });
-                }}
-                className="w-full rounded-xl border border-red-950/70 bg-black/60 px-4 py-3 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors focus:border-red-700"
-              />
-              <textarea
-                rows={4}
-                required
-                placeholder="Your Message"
-                value={form.message}
-                onChange={(e) => {
-                  setSent(false);
-                  setForm({ ...form, message: e.target.value });
-                }}
-                className="w-full resize-y rounded-xl border border-red-950/70 bg-black/60 px-4 py-3 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors focus:border-red-700"
+              <Channel
+                href={INSTAGRAM.href}
+                external
+                label="Instagram"
+                value={INSTAGRAM.handle}
+                icon={<Icon><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></Icon>}
               />
             </div>
 
-            {sent && (
-              <p className="mt-3 text-xs font-medium text-emerald-400">
-                Signal received. The living will get back to you soon.
-              </p>
-            )}
+            <form onSubmit={handleSubmit} className="mt-4 border border-white/10 bg-gradient-to-b from-red-950/25 to-black/30 p-6 sm:p-8">
+              <div className="space-y-5">
+                <div>
+                  <label htmlFor="ct-name" className="mb-2 block text-sm font-medium text-zinc-300">Name</label>
+                  <input id="ct-name" type="text" required autoComplete="name" placeholder="Your name" value={form.name} onChange={update("name")} className={FIELD} />
+                </div>
+                <div>
+                  <label htmlFor="ct-email" className="mb-2 block text-sm font-medium text-zinc-300">Email</label>
+                  <input id="ct-email" type="email" required autoComplete="email" placeholder="you@example.com" value={form.email} onChange={update("email")} className={FIELD} />
+                </div>
+                <div>
+                  <label htmlFor="ct-message" className="mb-2 block text-sm font-medium text-zinc-300">Message</label>
+                  <textarea id="ct-message" rows={5} required placeholder="How can we help?" value={form.message} onChange={update("message")} className={`${FIELD} resize-none`} />
+                </div>
+              </div>
 
-            <button
-              type="submit"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8b1122] via-[#c8192f] to-[#a11224] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_24px_-4px_rgba(220,38,38,0.6)] transition-all duration-200 hover:brightness-115 active:scale-[0.99]"
-            >
-              <SendIcon className="h-3.5 w-3.5" />
-              <span>SEND MESSAGE</span>
-            </button>
-          </form>
-        </div>
+              <div className="mt-6" aria-live="polite">
+                {status === "sent" && <p className="text-sm text-emerald-400">Signal received. The living will get back to you soon.</p>}
+                {status === "error" && <p className="text-sm text-red-400">That didn't go through. Please try again, or email us directly.</p>}
+              </div>
 
-        {/* Right: Frequently Asked */}
-        <div className="lg:col-span-6">
-          <h2 className="mb-5 text-xl font-bold tracking-tight text-zinc-100 sm:text-2xl">
-            <span className="text-red-500">Frequently</span> Asked
-          </h2>
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                style={{ clipPath: "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)" }}
+                className={`mt-2 inline-flex w-full items-center justify-center gap-2.5 bg-gradient-to-r from-[#8b1122] via-[#c8192f] to-[#a11224] px-8 py-4 text-sm font-semibold text-white outline-none transition-[transform,filter] duration-500 ${EASE} hover:-translate-y-0.5 hover:brightness-125 focus-visible:brightness-125 active:scale-[0.98] disabled:opacity-60 motion-reduce:transition-none`}
+              >
+                <Icon className="h-4 w-4"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></Icon>
+                {status === "sending" ? "Sending..." : "Send message"}
+              </button>
+            </form>
+          </section>
 
-          <div className="space-y-3.5">
-            {FAQS.map((faq, idx) => {
-              const isOpen = openIndex === idx;
-              return (
-                <div
-                  key={faq.question}
-                  className="rounded-xl border border-red-950/60 bg-[#0d0607]/80 backdrop-blur-sm transition-colors hover:border-red-900/70"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between px-5 py-4 text-left text-xs font-semibold text-zinc-100 sm:text-sm"
-                  >
-                    <span>{faq.question}</span>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-300 ease-out ${
-                        isOpen ? "rotate-180 text-red-400" : ""
-                      }`}
-                      aria-hidden="true"
+          {/* Right: FAQ */}
+          <section aria-labelledby="faq-title">
+            <h2 id="faq-title" className="text-2xl text-zinc-100 sm:text-3xl" style={HEAD}>Frequently asked</h2>
+
+            <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+              {FAQS.map((faq, idx) => {
+                const open = openIndex === idx;
+                return (
+                  <div key={faq.question} className={`transition-colors duration-500 ${open ? "bg-gradient-to-r from-red-950/30 to-transparent" : ""}`}>
+                    <h3>
+                      <button
+                        type="button"
+                        id={`faq-btn-${idx}`}
+                        aria-expanded={open}
+                        aria-controls={`faq-panel-${idx}`}
+                        onClick={() => setOpenIndex(open ? null : idx)}
+                        className="group flex w-full items-center gap-4 px-4 py-4 text-left outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-red-400"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-2 w-2 shrink-0 rotate-45 transition-[transform,background-color,box-shadow] duration-500 ${EASE} motion-reduce:transition-none ${open ? "scale-125 bg-red-500 shadow-[0_0_12px_rgba(239,68,68,.9)]" : "bg-red-900 group-hover:bg-red-600"
+                            }`}
+                        />
+                        <span className={`text-sm font-semibold transition-colors duration-300 ${open ? "text-zinc-100" : "text-zinc-300 group-hover:text-zinc-100"}`}>{faq.question}</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`ml-auto h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-500 ${EASE} motion-reduce:transition-none ${open ? "rotate-180 text-red-400" : ""}`} aria-hidden="true">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </button>
+                    </h3>
+                    <div
+                      id={`faq-panel-${idx}`}
+                      role="region"
+                      aria-labelledby={`faq-btn-${idx}`}
+                      className={`grid transition-[grid-template-rows,opacity] duration-500 ${EASE} motion-reduce:transition-none ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                     >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </button>
-                  <div
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="border-t border-red-950/40 px-5 pb-4 pt-3 text-xs leading-relaxed text-zinc-400">
-                        {faq.answer}
+                      <div className="overflow-hidden">
+                        <p className="px-4 pb-5 pl-10 text-sm leading-relaxed text-zinc-400">{faq.answer}</p>
                       </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </div>
     </div>
