@@ -308,7 +308,7 @@ export default function Navbar({
 
                 <div
                     className={[
-                        "mx-auto grid max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center px-5 transition-[height] duration-300 ease-out",
+                        "mx-auto flex max-w-[1200px] items-center justify-between px-4 transition-[height] duration-300 ease-out sm:px-5 md:grid md:grid-cols-[1fr_auto_1fr]",
                         scrolled ? "h-14" : "h-16",
                     ].join(" ")}
                 >
@@ -320,7 +320,7 @@ export default function Navbar({
                             className="rd-logo relative block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                         >
                             <span
-                                className="rd-logo-main relative block select-none whitespace-nowrap text-[18px] font-semibold uppercase leading-none tracking-[0.14em] text-zinc-100 sm:text-[22px]"
+                                className="rd-logo-main relative block select-none whitespace-nowrap text-base font-semibold uppercase leading-none tracking-[0.12em] text-zinc-100 sm:text-[22px] sm:tracking-[0.14em]"
                                 style={{
                                     fontFamily: LOGO_FONT,
                                     textShadow: "2px 2px 0 rgba(153,27,27,0.9), 0 0 16px rgba(220,38,38,0.3)",
@@ -330,14 +330,14 @@ export default function Navbar({
                             </span>
                             <span
                                 aria-hidden="true"
-                                className="rd-logo-layer rd-la absolute inset-0 block select-none whitespace-nowrap text-[18px] font-semibold uppercase leading-none tracking-[0.14em] text-red-500 sm:text-[22px]"
+                                className="rd-logo-layer rd-la absolute inset-0 block select-none whitespace-nowrap text-base font-semibold uppercase leading-none tracking-[0.12em] text-red-500 sm:text-[22px] sm:tracking-[0.14em]"
                                 style={{ fontFamily: LOGO_FONT }}
                             >
                                 LUCIFER EVENTS
                             </span>
                             <span
                                 aria-hidden="true"
-                                className="rd-logo-layer rd-lb absolute inset-0 block select-none whitespace-nowrap text-[18px] font-semibold uppercase leading-none tracking-[0.14em] text-white/80 sm:text-[22px]"
+                                className="rd-logo-layer rd-lb absolute inset-0 block select-none whitespace-nowrap text-base font-semibold uppercase leading-none tracking-[0.12em] text-white/80 sm:text-[22px] sm:tracking-[0.14em]"
                                 style={{ fontFamily: LOGO_FONT }}
                             >
                                 LUCIFER EVENTS
@@ -427,9 +427,9 @@ export default function Navbar({
                             aria-controls="rd-mobile-menu"
                             aria-label={open ? "Close menu" : "Open menu"}
                             className={[
-                                "inline-flex h-10 w-10 items-center justify-center rounded text-zinc-300 outline-none ring-1 transition-[color,background-color,box-shadow] duration-200 md:hidden",
-                                "hover:bg-red-950/60 hover:text-white focus-visible:ring-2 focus-visible:ring-red-600",
-                                open ? "bg-red-950/60 ring-red-800" : "ring-red-950",
+                                "inline-flex h-10 w-10 items-center justify-center rounded-full border outline-none transition-all duration-200 active:scale-95 md:hidden",
+                                "hover:border-[#d4af37]/65 hover:bg-red-950/40 hover:text-[#f3d999] focus-visible:ring-2 focus-visible:ring-[#d4af37]",
+                                open ? "border-[#d4af37]/75 bg-red-950/55 text-[#f3d999]" : "border-[#c99b49]/30 bg-black/40 text-zinc-200",
                             ].join(" ")}
                         >
                             <span className="relative block h-3.5 w-5" aria-hidden="true">
@@ -445,12 +445,12 @@ export default function Navbar({
                 <div
                     id="rd-mobile-menu"
                     className={[
-                        "grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden",
-                        open ? "rd-mobile-open grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                        "grid overflow-hidden border-t bg-[#080304]/95 backdrop-blur-xl transition-[grid-template-rows,opacity,border-color] duration-300 ease-out md:hidden",
+                        open ? "rd-mobile-open grid-rows-[1fr] border-[#c99b49]/20 opacity-100" : "grid-rows-[0fr] border-transparent opacity-0",
                     ].join(" ")}
                 >
                     <div className="min-h-0">
-                        <ul className="space-y-1 px-5 pb-5 pt-2">
+                        <ul className="divide-y divide-[#c99b49]/15 px-5 pb-6 pt-2">
                             {links.map((l, i) => {
                                 const active = isActive(l.href);
                                 return (
@@ -459,27 +459,34 @@ export default function Navbar({
                                             href={l.href}
                                             onClick={() => setOpen(false)}
                                             aria-current={active ? "page" : undefined}
+                                            style={{ fontFamily: LOGO_FONT }}
                                             className={[
-                                                "relative block rounded px-4 py-3 text-base font-semibold transition-[color,background-color,padding] duration-200",
-                                                "before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-red-600 before:transition-transform before:duration-200",
+                                                "flex items-center justify-between py-3.5 text-sm font-normal uppercase tracking-[0.22em] transition-colors duration-200 active:bg-red-950/20",
                                                 active
-                                                    ? "bg-red-950/70 text-red-500 before:scale-y-100"
-                                                    : "text-zinc-400 before:scale-y-0 hover:bg-zinc-900 hover:pl-6 hover:text-zinc-100 hover:before:scale-y-100",
+                                                    ? "text-[#e11d2e]"
+                                                    : "text-zinc-300 hover:text-[#f3ead8]",
                                             ].join(" ")}
                                         >
-                                            {l.label}
+                                            <span>{l.label}</span>
+                                            <span
+                                                aria-hidden="true"
+                                                className={[
+                                                    "h-1.5 w-1.5 rotate-45 transition-all duration-200",
+                                                    active ? "scale-110 bg-[#d4af37] shadow-[0_0_8px_rgba(212,175,55,0.85)]" : "bg-[#c99b49]/30",
+                                                ].join(" ")}
+                                            />
                                         </Link>
                                     </li>
                                 );
                             })}
-                            <li className="rd-mi pt-2" style={{ "--i": links.length }}>
+                            <li className="rd-mi pt-4" style={{ "--i": links.length }}>
                                 <Link
                                     href={ctaHref}
                                     onClick={() => setOpen(false)}
-                                    className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-950 via-red-800 to-red-700 px-4 py-3 font-bold text-zinc-100 ring-1 ring-red-900/70 transition-[filter,transform] duration-200 hover:brightness-125 active:scale-[0.97]"
+                                    className="flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#8b1122] via-[#b8172b] to-[#7a0e1b] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white/95 shadow-[0_0_24px_-4px_rgba(220,38,38,0.55)] ring-1 ring-[#d4af37]/40 transition-all duration-200 hover:brightness-110 hover:ring-[#d4af37]/75 active:scale-[0.98]"
                                 >
-                                    <TicketIcon className="h-4 w-4" />
-                                    {ctaLabel}
+                                    <TicketIcon className="h-4 w-4 text-[#f3d999]" />
+                                    <span>{ctaLabel}</span>
                                 </Link>
                             </li>
                         </ul>

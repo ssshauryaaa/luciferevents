@@ -44,7 +44,7 @@ const FAQS = [
 const HEAD = { fontFamily: "'Cinzel', Georgia, serif" };
 const EASE = "ease-[cubic-bezier(.22,1,.36,1)]";
 const FIELD =
-  "w-full border border-[#c99b49]/25 bg-black/45 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition-colors duration-300 hover:border-[#c99b49]/45 focus:border-[#d4af37] focus-visible:ring-1 focus-visible:ring-[#d4af37]/60";
+  "w-full border-0 border-b border-[#c99b49]/30 bg-transparent px-0 py-3 text-base text-zinc-100 placeholder:text-zinc-600 outline-none transition-colors duration-300 hover:border-[#c99b49]/60 focus:border-[#d4af37] sm:text-sm";
 
 function Icon({ children, className = "h-5 w-5" }) {
   return (
@@ -59,16 +59,13 @@ function Channel({ href, icon, label, value, external }) {
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="group flex items-center gap-4 px-5 py-4 outline-none transition-colors duration-300 hover:bg-[#c99b49]/[0.05] focus-visible:bg-white/[0.05] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#d4af37]"
+      className="group inline-flex items-center gap-3 outline-none transition-colors duration-300 hover:text-[#f3ead8] focus-visible:text-[#f3d999]"
     >
       <span className="text-[#d4af37] transition-transform duration-300 group-hover:scale-110">{icon}</span>
-      <span className="min-w-0">
-        <span className="block text-xs text-zinc-500">{label}</span>
-        <span className="block truncate text-sm font-medium text-zinc-100">{value}</span>
+      <span className="text-left">
+        <span className="block text-[9px] font-semibold uppercase tracking-[0.26em] text-[#d9b878]/70">{label}</span>
+        <span className="block text-sm font-medium text-zinc-200 transition-colors duration-300 group-hover:text-[#f3ead8]">{value}</span>
       </span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`ml-auto h-4 w-4 shrink-0 text-zinc-600 transition-[transform,color] duration-500 ${EASE} group-hover:translate-x-0.5 group-hover:text-[#f3d999]`} aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </svg>
     </a>
   );
 }
@@ -125,21 +122,21 @@ export default function Contact({ onSubmit }) {
         className="pointer-events-none absolute inset-y-6 right-2.5 w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent sm:inset-y-10 sm:right-6"
       />
 
-      <div className="mx-auto max-w-5xl px-5 pb-24 pt-12 sm:px-6 sm:pb-28 sm:pt-16">
+      <div className="mx-auto max-w-5xl px-5 pb-20 pt-10 sm:px-6 sm:pb-28 sm:pt-16">
         {/* Header */}
         <header className="text-center">
-          <p className="ct-fade text-[11px] font-semibold uppercase tracking-[0.34em] text-[#d9b878]/85 sm:text-xs sm:tracking-[0.42em]">
+          <p className="ct-fade text-[10px] font-semibold uppercase tracking-[0.3em] text-[#d9b878]/85 sm:text-xs sm:tracking-[0.42em]">
             Get in touch
           </p>
           <h1
-            className="ct-fade mt-4 text-3xl font-normal uppercase leading-[1.1] tracking-[0.12em] text-[#e11d2e] drop-shadow-[0_0_30px_rgba(220,38,38,.4)] sm:text-5xl md:text-6xl"
+            className="ct-fade mt-3.5 text-[1.75rem] font-normal uppercase leading-[1.12] tracking-[0.1em] text-[#e11d2e] drop-shadow-[0_0_30px_rgba(220,38,38,.4)] sm:mt-4 sm:text-5xl sm:tracking-[0.12em] md:text-6xl"
             style={{ ...HEAD, animationDelay: "100ms" }}
           >
             Speak with the living
           </h1>
 
           {/* Ornate antique gold divider with star medallion */}
-          <div className="ct-fade mx-auto mt-5 flex w-full max-w-[14rem] items-center justify-center gap-3 sm:max-w-sm" style={{ animationDelay: "180ms" }} aria-hidden="true">
+          <div className="ct-fade mx-auto mt-4 flex w-full max-w-[14rem] items-center justify-center gap-3 sm:mt-5 sm:max-w-sm" style={{ animationDelay: "180ms" }} aria-hidden="true">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c99b49]/55 to-[#d4af37]/80" />
             <svg
               viewBox="0 0 24 24"
@@ -154,59 +151,67 @@ export default function Contact({ onSubmit }) {
             <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#c99b49]/55 to-[#d4af37]/80" />
           </div>
 
-          <p className="ct-fade mx-auto mt-5 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base" style={{ animationDelay: "250ms" }}>
+          <p className="ct-fade mx-auto mt-4 max-w-md text-[13px] leading-relaxed text-zinc-400 sm:mt-5 sm:text-base" style={{ animationDelay: "250ms" }}>
             Questions about passes, the night or your booking? Send us a message and we&apos;ll get back to you.
           </p>
         </header>
 
-        <div className="ct-fade mt-12 grid grid-cols-1 items-start gap-10 sm:mt-14 sm:gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14" style={{ animationDelay: "400ms" }}>
-          {/* Left: contact + form */}
-          <section aria-labelledby="msg-title">
-            <h2 id="msg-title" className="text-xl font-normal uppercase tracking-[0.12em] text-[#f3ead8] sm:text-2xl" style={HEAD}>Send a message</h2>
+        {/* Inline Direct Contact Channels */}
+        <div className="ct-fade mt-8 flex flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-x-8" style={{ animationDelay: "320ms" }}>
+          <Channel
+            href={`mailto:${EMAIL}`}
+            label="Email"
+            value={EMAIL}
+            icon={<Icon className="h-4 w-4"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></Icon>}
+          />
+          <span className="hidden h-6 w-px bg-gradient-to-b from-transparent via-[#c99b49]/45 to-transparent sm:block" aria-hidden="true" />
+          <Channel
+            href={INSTAGRAM.href}
+            external
+            label="Instagram"
+            value={INSTAGRAM.handle}
+            icon={<Icon className="h-4 w-4"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></Icon>}
+          />
+        </div>
 
-            <div className="mt-5 divide-y divide-[#c99b49]/15 border border-[#c99b49]/25 bg-black/35 sm:mt-6">
-              <Channel
-                href={`mailto:${EMAIL}`}
-                label="Email"
-                value={EMAIL}
-                icon={<Icon><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></Icon>}
-              />
-              <Channel
-                href={INSTAGRAM.href}
-                external
-                label="Instagram"
-                value={INSTAGRAM.handle}
-                icon={<Icon><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></Icon>}
-              />
+        {/* Open 2-Column Editorial Layout: Form + FAQ (no boxes) */}
+        <div className="ct-fade mt-12 grid grid-cols-1 items-start gap-12 sm:mt-16 sm:gap-14 lg:grid-cols-12 lg:gap-16" style={{ animationDelay: "420ms" }}>
+          {/* Left: Send a message */}
+          <section aria-labelledby="msg-title" className="lg:col-span-6">
+            <div className="mb-7 border-b border-[#c99b49]/25 pb-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#d9b878]/75">Direct dispatch</p>
+              <h2 id="msg-title" className="mt-1 text-xl font-normal uppercase tracking-[0.12em] text-[#f3ead8] sm:text-2xl" style={HEAD}>Send a message</h2>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-4 border border-[#c99b49]/25 bg-gradient-to-b from-red-950/25 to-black/35 p-5 sm:p-8">
-              <div className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="ct-name" className="mb-2 block text-sm font-medium text-zinc-300">Name</label>
+                  <label htmlFor="ct-name" className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d9b878]/80">Name</label>
                   <input id="ct-name" type="text" required autoComplete="name" placeholder="Your name" value={form.name} onChange={update("name")} className={FIELD} />
                 </div>
                 <div>
-                  <label htmlFor="ct-email" className="mb-2 block text-sm font-medium text-zinc-300">Email</label>
+                  <label htmlFor="ct-email" className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d9b878]/80">Email</label>
                   <input id="ct-email" type="email" required autoComplete="email" placeholder="you@example.com" value={form.email} onChange={update("email")} className={FIELD} />
                 </div>
-                <div>
-                  <label htmlFor="ct-message" className="mb-2 block text-sm font-medium text-zinc-300">Message</label>
-                  <textarea id="ct-message" rows={5} required placeholder="How can we help?" value={form.message} onChange={update("message")} className={`${FIELD} resize-none`} />
+              </div>
+              <div>
+                <label htmlFor="ct-message" className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d9b878]/80">Message</label>
+                <textarea id="ct-message" rows={4} required placeholder="How can we help?" value={form.message} onChange={update("message")} className={`${FIELD} resize-none`} />
+              </div>
+
+              {(status === "sent" || status === "error") && (
+                <div aria-live="polite">
+                  {status === "sent" && <p className="text-sm text-emerald-400">Signal received. The living will get back to you soon.</p>}
+                  {status === "error" && <p className="text-sm text-red-400">That didn&apos;t go through. Please try again, or email us directly.</p>}
                 </div>
-              </div>
+              )}
 
-              <div className="mt-6" aria-live="polite">
-                {status === "sent" && <p className="text-sm text-emerald-400">Signal received. The living will get back to you soon.</p>}
-                {status === "error" && <p className="text-sm text-red-400">That didn't go through. Please try again, or email us directly.</p>}
-              </div>
-
-              <div className="mt-2 transition-all duration-300 ease-out hover:drop-shadow-[0_0_24px_rgba(220,38,38,0.65)]">
+              <div className="pt-2 transition-all duration-300 ease-out hover:drop-shadow-[0_0_24px_rgba(220,38,38,0.65)]">
                 <button
                   type="submit"
                   disabled={status === "sending"}
                   style={{ clipPath: "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)" }}
-                  className={`group relative inline-flex w-full cursor-pointer items-center justify-center gap-2.5 overflow-hidden bg-gradient-to-r from-[#8b1122] via-[#c8192f] to-[#a11224] px-8 py-4 text-sm font-semibold text-white ring-1 ring-[#d4af37]/35 outline-none transition-transform duration-300 ${EASE} active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none`}
+                  className={`group relative inline-flex w-full cursor-pointer items-center justify-center gap-2.5 overflow-hidden bg-gradient-to-r from-[#8b1122] via-[#c8192f] to-[#a11224] px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white ring-1 ring-[#d4af37]/35 outline-none transition-transform duration-300 ${EASE} active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:w-auto sm:min-w-[220px]`}
                 >
                   <span
                     aria-hidden="true"
@@ -220,7 +225,7 @@ export default function Contact({ onSubmit }) {
                     <path d="m22 2-7 20-4-9-9-4Z" />
                     <path d="M22 2 11 13" />
                   </Icon>
-                  <span className="relative z-10 tracking-wide transition-all duration-300 group-hover:tracking-wider">
+                  <span className="relative z-10 tracking-[0.18em] transition-all duration-300 group-hover:tracking-[0.22em]">
                     {status === "sending" ? "Sending..." : "Send message"}
                   </span>
                 </button>
@@ -229,10 +234,13 @@ export default function Contact({ onSubmit }) {
           </section>
 
           {/* Right: FAQ */}
-          <section aria-labelledby="faq-title">
-            <h2 id="faq-title" className="text-xl font-normal uppercase tracking-[0.12em] text-[#f3ead8] sm:text-2xl" style={HEAD}>Frequently asked</h2>
+          <section aria-labelledby="faq-title" className="lg:col-span-6">
+            <div className="mb-4 border-b border-[#c99b49]/25 pb-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#d9b878]/75">House answers</p>
+              <h2 id="faq-title" className="mt-1 text-xl font-normal uppercase tracking-[0.12em] text-[#f3ead8] sm:text-2xl" style={HEAD}>Frequently asked</h2>
+            </div>
 
-            <div className="mt-5 divide-y divide-[#c99b49]/15 border-y border-[#c99b49]/25 sm:mt-6">
+            <div className="divide-y divide-[#c99b49]/15">
               {FAQS.map((faq, idx) => {
                 const open = openIndex === idx;
                 return (
@@ -244,7 +252,7 @@ export default function Contact({ onSubmit }) {
                         aria-expanded={open}
                         aria-controls={`faq-panel-${idx}`}
                         onClick={() => setOpenIndex(open ? null : idx)}
-                        className="group flex w-full items-center gap-4 px-4 py-4 text-left outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#d4af37]"
+                        className="group flex w-full items-center gap-3.5 px-2 py-4 text-left outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#d4af37] sm:gap-4 sm:px-4"
                       >
                         <span
                           aria-hidden="true"
@@ -264,7 +272,7 @@ export default function Contact({ onSubmit }) {
                       className={`grid transition-[grid-template-rows,opacity] duration-500 ${EASE} motion-reduce:transition-none ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                     >
                       <div className="overflow-hidden">
-                        <p className="px-4 pb-5 pl-10 text-sm leading-relaxed text-zinc-400">{faq.answer}</p>
+                        <p className="pb-5 pl-7 pr-2 text-sm leading-relaxed text-zinc-400 sm:pl-10 sm:pr-4">{faq.answer}</p>
                       </div>
                     </div>
                   </div>
