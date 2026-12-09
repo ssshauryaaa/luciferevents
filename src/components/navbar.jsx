@@ -139,7 +139,7 @@ function TicketIcon({ className = "" }) {
     );
 }
 
-const LOGO_FONT = "'Racing Sans One', 'Arial Black', Impact, sans-serif";
+const LOGO_FONT = "'Cinzel', Georgia, serif";
 
 export default function Navbar({
     links = LINKS,
@@ -320,27 +320,27 @@ export default function Navbar({
                             className="rd-logo relative block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                         >
                             <span
-                                className="rd-logo-main relative block select-none whitespace-nowrap text-[22px] leading-none tracking-tight text-zinc-100 sm:text-[26px]"
+                                className="rd-logo-main relative block select-none whitespace-nowrap text-[18px] font-semibold uppercase leading-none tracking-[0.14em] text-zinc-100 sm:text-[22px]"
                                 style={{
                                     fontFamily: LOGO_FONT,
                                     textShadow: "2px 2px 0 rgba(153,27,27,0.9), 0 0 16px rgba(220,38,38,0.3)",
                                 }}
                             >
-                                lucifer events
+                                LUCIFER EVENTS
                             </span>
                             <span
                                 aria-hidden="true"
-                                className="rd-logo-layer rd-la absolute inset-0 block select-none whitespace-nowrap text-[22px] leading-none tracking-tight text-red-500 sm:text-[26px]"
+                                className="rd-logo-layer rd-la absolute inset-0 block select-none whitespace-nowrap text-[18px] font-semibold uppercase leading-none tracking-[0.14em] text-red-500 sm:text-[22px]"
                                 style={{ fontFamily: LOGO_FONT }}
                             >
-                                lucifer events
+                                LUCIFER EVENTS
                             </span>
                             <span
                                 aria-hidden="true"
-                                className="rd-logo-layer rd-lb absolute inset-0 block select-none whitespace-nowrap text-[22px] leading-none tracking-tight text-white/80 sm:text-[26px]"
+                                className="rd-logo-layer rd-lb absolute inset-0 block select-none whitespace-nowrap text-[18px] font-semibold uppercase leading-none tracking-[0.14em] text-white/80 sm:text-[22px]"
                                 style={{ fontFamily: LOGO_FONT }}
                             >
-                                lucifer events
+                                LUCIFER EVENTS
                             </span>
                         </Link>
                     </div>

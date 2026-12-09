@@ -80,23 +80,32 @@ export default function Hero({ onNavigate }) {
   return (
     <section className="relative flex min-h-[calc(100vh-6rem)] w-full flex-col items-center justify-center overflow-hidden px-4 pb-16 pt-6 text-center">
 
-      {/* Subtle side light streaks */}
+      {/* Subtle antique gold & crimson side light streaks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[18%] top-[12%] hidden h-[64%] w-px -rotate-[3deg] bg-gradient-to-b from-transparent via-red-500/20 to-transparent blur-[1px] lg:block"
+        className="pointer-events-none absolute left-[18%] top-[12%] hidden h-[64%] w-px -rotate-[3deg] bg-gradient-to-b from-transparent via-[#c99b49]/35 to-transparent blur-[1px] lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[18%] top-[12%] hidden h-[64%] w-px rotate-[4deg] bg-gradient-to-b from-transparent via-zinc-300/20 to-transparent blur-[1px] lg:block"
+        className="pointer-events-none absolute right-[18%] top-[12%] hidden h-[64%] w-px rotate-[4deg] bg-gradient-to-b from-transparent via-[#d4af37]/25 to-transparent blur-[1px] lg:block"
+      />
+      {/* Faint gilded frame lines echoing the poster trim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-10 left-6 hidden w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent md:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-10 right-6 hidden w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent md:block"
       />
 
       {/* Ghostly echoed title behind hero text */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 select-none opacity-[0.06] blur-[2px]"
-        style={{ fontFamily: "'Rubik Wet Paint', cursive" }}
+        style={{ fontFamily: "'Cinzel', Georgia, serif" }}
       >
-        <div className="translate-x-16 translate-y-10 text-7xl uppercase leading-[0.88] tracking-wider text-red-700 sm:text-8xl md:text-[10rem]">
+        <div className="translate-x-16 translate-y-10 text-7xl font-normal uppercase leading-[0.95] tracking-[0.18em] text-red-700 sm:text-8xl md:text-[9.5rem]">
           LUCIFER
           <br />
           EVENTS
@@ -106,13 +115,13 @@ export default function Hero({ onNavigate }) {
       {/* Main Content */}
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
         {/* Top Tag Pill */}
-        <div className="mb-6 inline-flex items-center gap-2 border border-red-950/80 bg-zinc-950/70 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.28em] text-zinc-300 backdrop-blur-sm">
+        <div className="mb-6 inline-flex items-center gap-2 border border-[#c99b49]/35 bg-zinc-950/75 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.28em] text-[#ead7b7]/90 shadow-[0_0_20px_-6px_rgba(212,175,55,0.25)] backdrop-blur-sm">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.75"
-            className="h-3 w-3 text-red-500"
+            className="h-3 w-3 text-[#d4af37]"
             aria-hidden="true"
           >
             <circle cx="12" cy="11" r="6" />
@@ -122,18 +131,38 @@ export default function Hero({ onNavigate }) {
         </div>
 
         {/* Eyebrow */}
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.42em] text-zinc-300/90 sm:text-xs">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.42em] text-[#d9b878]/85 sm:text-xs">
           HYDERABAD PRESENTS
         </p>
 
         {/* Display Title */}
         <h1
-          className="select-none text-6xl uppercase leading-[0.9] tracking-wide text-[#e11d2e] drop-shadow-[0_0_32px_rgba(220,38,38,0.38)] sm:text-7xl md:text-8xl lg:text-[7.25rem]"
-          style={{ fontFamily: "'Rubik Wet Paint', cursive" }}
+          className="select-none font-normal uppercase leading-[0.95] text-[#e11d2e] drop-shadow-[0_0_32px_rgba(220,38,38,0.38)]"
+          style={{ fontFamily: "'Cinzel', Georgia, serif" }}
         >
-          <span className="block">LUCIFER</span>
-          <span className="block">EVENTS</span>
+          <span className="block text-5xl tracking-[0.16em] sm:text-6xl md:text-7xl lg:text-[6.25rem]">
+            <span className="text-[1.15em]">L</span>UCIFER
+          </span>
+          <span className="mt-2 block text-2xl tracking-[0.46em] sm:text-3xl md:text-4xl lg:text-[2.75rem]">
+            EVENTS
+          </span>
         </h1>
+
+        {/* Ornate antique gold divider with star medallion */}
+        <div className="mt-5 flex w-full max-w-xs items-center justify-center gap-3 sm:max-w-sm" aria-hidden="true">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c99b49]/55 to-[#d4af37]/80" />
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            className="h-4 w-4 text-[#d9b878]/90 drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]"
+          >
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M12 2.5 14.9 19.7 4.2 8.9h15.6L9.1 19.7 12 2.5Z" />
+          </svg>
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#c99b49]/55 to-[#d4af37]/80" />
+        </div>
 
         {/* Subtitle */}
         <p className="mt-7 max-w-xl text-xs font-medium uppercase leading-relaxed tracking-[0.18em] text-zinc-400 sm:text-[13px]">
@@ -148,16 +177,20 @@ export default function Hero({ onNavigate }) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <span
             aria-disabled="true"
-            className="group inline-flex cursor-default items-center justify-center gap-2.5 bg-gradient-to-r from-[#8b1122] via-[#b8172b] to-[#7a0e1b] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-white/95 shadow-[0_0_28px_-4px_rgba(220,38,38,0.55)] ring-1 ring-red-500/40"
+            className="group relative inline-flex cursor-default items-center justify-center gap-2.5 overflow-hidden bg-gradient-to-r from-[#8b1122] via-[#b8172b] to-[#7a0e1b] bg-[length:160%_100%] bg-left px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-white/95 shadow-[0_0_28px_-4px_rgba(220,38,38,0.55)] ring-1 ring-[#d4af37]/35 transition-all duration-300 hover:-translate-y-0.5 hover:bg-right hover:brightness-110 hover:ring-[#d4af37]/80 hover:shadow-[0_10px_34px_-4px_rgba(220,38,38,0.7),0_0_20px_-4px_rgba(212,175,55,0.45)] active:translate-y-0 active:scale-[0.98]"
           >
-            <TicketIcon className="h-4 w-4" />
-            <span>PASSES COMING SOON</span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#f3d999]/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[350%]"
+            />
+            <TicketIcon className="relative h-4 w-4 text-[#f3d999] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+            <span className="relative">PASSES COMING SOON</span>
           </span>
 
           <a
             href="/experience"
             onClick={(e) => handleNav(e, "/experience")}
-            className="inline-flex items-center justify-center border border-red-950/90 bg-black/50 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-200 backdrop-blur-sm transition-all duration-200 hover:border-red-700/70 hover:bg-red-950/20 hover:text-white active:scale-[0.98]"
+            className="inline-flex items-center justify-center border border-[#c99b49]/35 bg-black/50 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-200 backdrop-blur-sm transition-all duration-200 hover:border-[#d4af37]/75 hover:bg-red-950/20 hover:text-[#f5e6c8] active:scale-[0.98]"
           >
             EXPLORE THE HAUNTING
           </a>

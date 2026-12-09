@@ -180,15 +180,30 @@ export default function Contact({ onSubmit }) {
                 {status === "error" && <p className="text-sm text-red-400">That didn't go through. Please try again, or email us directly.</p>}
               </div>
 
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                style={{ clipPath: "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)" }}
-                className={`mt-2 inline-flex w-full items-center justify-center gap-2.5 bg-gradient-to-r from-[#8b1122] via-[#c8192f] to-[#a11224] px-8 py-4 text-sm font-semibold text-white outline-none transition-[transform,filter] duration-500 ${EASE} hover:-translate-y-0.5 hover:brightness-125 focus-visible:brightness-125 active:scale-[0.98] disabled:opacity-60 motion-reduce:transition-none`}
-              >
-                <Icon className="h-4 w-4"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></Icon>
-                {status === "sending" ? "Sending..." : "Send message"}
-              </button>
+              <div className="mt-2 transition-all duration-300 ease-out hover:drop-shadow-[0_0_24px_rgba(220,38,38,0.65)]">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  style={{ clipPath: "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)" }}
+                  className={`group relative inline-flex w-full cursor-pointer items-center justify-center gap-2.5 overflow-hidden bg-gradient-to-r from-[#8b1122] via-[#c8192f] to-[#a11224] px-8 py-4 text-sm font-semibold text-white outline-none transition-transform duration-300 ${EASE} active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-r from-[#b4172d] via-[#e3223b] to-[#c4172d] opacity-0 transition-opacity duration-500 ${EASE} group-hover:opacity-100 group-focus-visible:opacity-100`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
+                  />
+                  <Icon className={`relative z-10 h-4 w-4 transition-transform duration-300 ${EASE} group-hover:translate-x-1 group-hover:-translate-y-0.5`}>
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </Icon>
+                  <span className="relative z-10 tracking-wide transition-all duration-300 group-hover:tracking-wider">
+                    {status === "sending" ? "Sending..." : "Send message"}
+                  </span>
+                </button>
+              </div>
             </form>
           </section>
 

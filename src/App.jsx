@@ -60,7 +60,7 @@ function App() {
     if (videoRef.current) {
       videoRef.current.muted = !next;
       if (next && videoRef.current.paused) {
-        videoRef.current.play().catch(() => {});
+        videoRef.current.play().catch(() => { });
       }
     }
   };
@@ -97,7 +97,7 @@ function App() {
           ) : (
             <>
               <Hero onNavigate={navigate} />
-              <HouseRules />
+              {/* <HouseRules /> */}
             </>
           )}
         </main>

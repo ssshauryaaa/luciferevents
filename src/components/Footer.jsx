@@ -15,13 +15,13 @@ export default function Footer({ onNavigate }) {
             <a
               href="/"
               onClick={(e) => handleClick(e, "/")}
-              className="inline-block select-none rounded bg-black px-3 py-1.5 text-2xl tracking-tight text-zinc-100"
+              className="inline-block select-none rounded bg-black px-3 py-1.5 text-xl font-semibold uppercase tracking-[0.14em] text-zinc-100"
               style={{
-                fontFamily: "'Racing Sans One', sans-serif",
+                fontFamily: "'Cinzel', Georgia, serif",
                 textShadow: "2px 2px 0 rgba(153,27,27,0.9), 0 0 16px rgba(220,38,38,0.3)",
               }}
             >
-              lucifer events
+              LUCIFER EVENTS
             </a>
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-zinc-400">
               A black-and-red ritual for the ones brave enough to answer the call.
@@ -104,19 +104,7 @@ export default function Footer({ onNavigate }) {
         </div>
       </div>
 
-      {/* Powered By Bar */}
-      <div className="border-t border-red-950/45 px-6 py-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="inline-flex flex-col items-center rounded-2xl border border-red-950/60 bg-zinc-950/80 px-16 py-5 text-center shadow-lg">
-            <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-zinc-500">
-              POWERED BY
-            </span>
-            <span className="mt-1.5 text-base font-bold tracking-[0.12em] text-rose-400">
-              Gatewave
-            </span>
-          </div>
-        </div>
-      </div>
+
     </footer>
   );
 }
