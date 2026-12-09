@@ -78,7 +78,7 @@ export default function Hero({ onNavigate }) {
   };
 
   return (
-    <section className="relative flex min-h-[calc(100vh-6rem)] w-full flex-col items-center justify-center overflow-hidden px-4 pb-16 pt-6 text-center">
+    <section className="relative flex min-h-[calc(100dvh-5rem)] w-full flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-4 text-center sm:min-h-[calc(100vh-6rem)] sm:px-6 sm:pb-16 sm:pt-6">
 
       {/* Subtle antique gold & crimson side light streaks */}
       <div
@@ -92,11 +92,11 @@ export default function Hero({ onNavigate }) {
       {/* Faint gilded frame lines echoing the poster trim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-10 left-6 hidden w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent md:block"
+        className="pointer-events-none absolute inset-y-6 left-2.5 w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent sm:inset-y-10 sm:left-6"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-10 right-6 hidden w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent md:block"
+        className="pointer-events-none absolute inset-y-6 right-2.5 w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent sm:inset-y-10 sm:right-6"
       />
 
       {/* Ghostly echoed title behind hero text */}
@@ -105,7 +105,7 @@ export default function Hero({ onNavigate }) {
         className="pointer-events-none absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 select-none opacity-[0.06] blur-[2px]"
         style={{ fontFamily: "'Cinzel', Georgia, serif" }}
       >
-        <div className="translate-x-16 translate-y-10 text-7xl font-normal uppercase leading-[0.95] tracking-[0.18em] text-red-700 sm:text-8xl md:text-[9.5rem]">
+        <div className="translate-x-6 translate-y-8 text-5xl font-normal uppercase leading-[0.95] tracking-[0.14em] text-red-700 sm:translate-x-16 sm:translate-y-10 sm:text-8xl sm:tracking-[0.18em] md:text-[9.5rem]">
           LUCIFER
           <br />
           EVENTS
@@ -113,25 +113,9 @@ export default function Hero({ onNavigate }) {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
-        {/* Top Tag Pill */}
-        <div className="mb-6 inline-flex items-center gap-2 border border-[#c99b49]/35 bg-zinc-950/75 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.28em] text-[#ead7b7]/90 shadow-[0_0_20px_-6px_rgba(212,175,55,0.25)] backdrop-blur-sm">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            className="h-3 w-3 text-[#d4af37]"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="11" r="6" />
-            <path d="M9 17v3h6v-3M10 11h.01M14 11h.01" />
-          </svg>
-          <span>the devil doesnt knock twice</span>
-        </div>
-
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
         {/* Eyebrow */}
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.42em] text-[#d9b878]/85 sm:text-xs">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#d9b878]/85 sm:mb-3 sm:text-xs sm:tracking-[0.42em]">
           HYDERABAD PRESENTS
         </p>
 
@@ -140,23 +124,23 @@ export default function Hero({ onNavigate }) {
           className="select-none font-normal uppercase leading-[0.95] text-[#e11d2e] drop-shadow-[0_0_32px_rgba(220,38,38,0.38)]"
           style={{ fontFamily: "'Cinzel', Georgia, serif" }}
         >
-          <span className="block text-5xl tracking-[0.16em] sm:text-6xl md:text-7xl lg:text-[6.25rem]">
+          <span className="block text-[2.5rem] tracking-[0.12em] sm:text-6xl sm:tracking-[0.16em] md:text-7xl lg:text-[6.25rem]">
             <span className="text-[1.15em]">L</span>UCIFER
           </span>
-          <span className="mt-2 block text-2xl tracking-[0.46em] sm:text-3xl md:text-4xl lg:text-[2.75rem]">
+          <span className="mt-1.5 block text-xl tracking-[0.34em] sm:mt-2 sm:text-3xl sm:tracking-[0.46em] md:text-4xl lg:text-[2.75rem]">
             EVENTS
           </span>
         </h1>
 
         {/* Ornate antique gold divider with star medallion */}
-        <div className="mt-5 flex w-full max-w-xs items-center justify-center gap-3 sm:max-w-sm" aria-hidden="true">
+        <div className="mt-4 flex w-full max-w-[14rem] items-center justify-center gap-3 sm:mt-5 sm:max-w-sm" aria-hidden="true">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c99b49]/55 to-[#d4af37]/80" />
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.35"
-            className="h-4 w-4 text-[#d9b878]/90 drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]"
+            className="h-3.5 w-3.5 shrink-0 text-[#d9b878]/90 drop-shadow-[0_0_8px_rgba(212,175,55,0.4)] sm:h-4 sm:w-4"
           >
             <circle cx="12" cy="12" r="9.5" />
             <path d="M12 2.5 14.9 19.7 4.2 8.9h15.6L9.1 19.7 12 2.5Z" />
@@ -164,37 +148,45 @@ export default function Hero({ onNavigate }) {
           <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#c99b49]/55 to-[#d4af37]/80" />
         </div>
 
-        {/* Subtitle */}
-        <p className="mt-7 max-w-xl text-xs font-medium uppercase leading-relaxed tracking-[0.18em] text-zinc-400 sm:text-[13px]">
-          THE MUSIC IS LOUD. THE HALLS ARE LISTENING.
-          <br />
-          DRESS IN BLACK AND RED—AND WHATEVER YOU DO,
-          <br />
-          DON&apos;T LOOK BEHIND YOU.
+        {/* Tagline */}
+        <p
+          className="mt-4 text-[11px] font-normal uppercase tracking-[0.2em] text-[#f3ead8]/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)] sm:mt-5 sm:text-xs sm:tracking-[0.28em]"
+          style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+        >
+          THE DEVIL DOESN&apos;T KNOCK TWICE.
         </p>
 
         {/* CTA Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="mt-7 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:gap-3.5">
           <span
             aria-disabled="true"
-            className="group relative inline-flex cursor-default items-center justify-center gap-2.5 overflow-hidden bg-gradient-to-r from-[#8b1122] via-[#b8172b] to-[#7a0e1b] bg-[length:160%_100%] bg-left px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-white/95 shadow-[0_0_28px_-4px_rgba(220,38,38,0.55)] ring-1 ring-[#d4af37]/35 transition-all duration-300 hover:-translate-y-0.5 hover:bg-right hover:brightness-110 hover:ring-[#d4af37]/80 hover:shadow-[0_10px_34px_-4px_rgba(220,38,38,0.7),0_0_20px_-4px_rgba(212,175,55,0.45)] active:translate-y-0 active:scale-[0.98]"
+            className="group relative inline-flex w-full cursor-default items-center justify-center gap-2.5 overflow-hidden bg-gradient-to-r from-[#8b1122] via-[#b8172b] to-[#7a0e1b] bg-[length:160%_100%] bg-left px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/95 shadow-[0_0_28px_-4px_rgba(220,38,38,0.55)] ring-1 ring-[#d4af37]/35 transition-all duration-300 hover:-translate-y-0.5 hover:bg-right hover:brightness-110 hover:ring-[#d4af37]/80 hover:shadow-[0_10px_34px_-4px_rgba(220,38,38,0.7),0_0_20px_-4px_rgba(212,175,55,0.45)] active:translate-y-0 active:scale-[0.98] active:brightness-110 motion-reduce:transition-none sm:w-auto sm:px-7 sm:text-xs sm:tracking-[0.2em]"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#f3d999]/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[350%]"
+              className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#f3d999]/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[350%] motion-reduce:hidden"
             />
-            <TicketIcon className="relative h-4 w-4 text-[#f3d999] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+            <TicketIcon className="relative h-4 w-4 shrink-0 text-[#f3d999] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none" />
             <span className="relative">PASSES COMING SOON</span>
           </span>
 
           <a
             href="/experience"
             onClick={(e) => handleNav(e, "/experience")}
-            className="inline-flex items-center justify-center border border-[#c99b49]/35 bg-black/50 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-200 backdrop-blur-sm transition-all duration-200 hover:border-[#d4af37]/75 hover:bg-red-950/20 hover:text-[#f5e6c8] active:scale-[0.98]"
+            className="inline-flex w-full items-center justify-center border border-[#c99b49]/35 bg-black/50 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-200 backdrop-blur-sm transition-all duration-200 hover:border-[#d4af37]/75 hover:bg-red-950/20 hover:text-[#f5e6c8] active:scale-[0.98] sm:w-auto sm:px-7 sm:text-xs sm:tracking-[0.2em]"
           >
             EXPLORE THE HAUNTING
           </a>
         </div>
+
+        {/* Subtitle */}
+        <p className="mt-7 max-w-xl text-[11px] font-medium uppercase leading-relaxed tracking-[0.12em] text-zinc-400 sm:mt-8 sm:text-[13px] sm:tracking-[0.18em]">
+          THE MUSIC IS LOUD. THE HALLS ARE LISTENING.
+          <br className="hidden sm:inline" />{" "}
+          DRESS IN BLACK AND RED—AND WHATEVER YOU DO,
+          <br className="hidden sm:inline" />{" "}
+          DON&apos;T LOOK BEHIND YOU.
+        </p>
 
         {/* Feature Tags */}
         {/* <ul className="mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-400 sm:text-[11px]">
