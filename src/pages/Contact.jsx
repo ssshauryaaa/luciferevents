@@ -15,11 +15,6 @@ const INSTAGRAM = { handle: "@lucifer.events", href: "https://instagram.com" };
 
 const FAQS = [
   {
-    question: "What is LAST WARNING?",
-    answer:
-      "LAST WARNING is Lucifer Events' signature black-and-red themed experience—featuring Bollytech & hip-hop sets, interactive haunted games, phantom photo sets, and endless bites & mocktails.",
-  },
-  {
     question: "Is alcohol allowed?",
     answer:
       "No. This is a strictly non-alcoholic event. Zero tolerance for alcohol or drugs, with ID and security checks at entry.",
@@ -46,10 +41,10 @@ const FAQS = [
   },
 ];
 
-const HEAD = { fontFamily: "'Rubik Wet Paint', cursive" };
+const HEAD = { fontFamily: "'Cinzel', Georgia, serif" };
 const EASE = "ease-[cubic-bezier(.22,1,.36,1)]";
 const FIELD =
-  "w-full border border-white/10 bg-black/40 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition-colors duration-300 hover:border-white/20 focus:border-red-500 focus-visible:ring-1 focus-visible:ring-red-500";
+  "w-full border border-[#c99b49]/25 bg-black/45 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition-colors duration-300 hover:border-[#c99b49]/45 focus:border-[#d4af37] focus-visible:ring-1 focus-visible:ring-[#d4af37]/60";
 
 function Icon({ children, className = "h-5 w-5" }) {
   return (
@@ -64,14 +59,14 @@ function Channel({ href, icon, label, value, external }) {
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="group flex items-center gap-4 px-5 py-4 outline-none transition-colors duration-300 hover:bg-white/[0.03] focus-visible:bg-white/[0.05] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-red-400"
+      className="group flex items-center gap-4 px-5 py-4 outline-none transition-colors duration-300 hover:bg-[#c99b49]/[0.05] focus-visible:bg-white/[0.05] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#d4af37]"
     >
-      <span className="text-red-400">{icon}</span>
+      <span className="text-[#d4af37] transition-transform duration-300 group-hover:scale-110">{icon}</span>
       <span className="min-w-0">
         <span className="block text-xs text-zinc-500">{label}</span>
         <span className="block truncate text-sm font-medium text-zinc-100">{value}</span>
       </span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`ml-auto h-4 w-4 shrink-0 text-zinc-600 transition-[transform,color] duration-500 ${EASE} group-hover:translate-x-0.5 group-hover:text-red-400`} aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`ml-auto h-4 w-4 shrink-0 text-zinc-600 transition-[transform,color] duration-500 ${EASE} group-hover:translate-x-0.5 group-hover:text-[#f3d999]`} aria-hidden="true">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
     </a>
@@ -110,40 +105,66 @@ export default function Contact({ onSubmit }) {
   return (
     <div className="relative z-10 text-zinc-200">
       <style>{`
-        @import url("https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap");
         @keyframes ctFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         .ct-fade { opacity: 0; animation: ctFade 1s cubic-bezier(.22,1,.36,1) forwards; }
         @media (prefers-reduced-motion: reduce) { .ct-fade { opacity: 1; animation: none; } }
       `}</style>
 
-      {/* Static ambient glow, same as the Experience page */}
+      {/* Static ambient glow + faint gilded side frame lines */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
-        style={{ background: "radial-gradient(60% 40% at 15% 8%, rgba(185,28,28,.2), transparent 70%), radial-gradient(50% 35% at 90% 70%, rgba(127,29,29,.18), transparent 70%)" }}
+        style={{ background: "radial-gradient(60% 40% at 15% 8%, rgba(185,28,28,.2), transparent 70%), radial-gradient(50% 35% at 90% 70%, rgba(201,155,73,.1), transparent 70%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-6 left-2.5 w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent sm:inset-y-10 sm:left-6"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-6 right-2.5 w-px bg-gradient-to-b from-transparent via-[#c99b49]/20 to-transparent sm:inset-y-10 sm:right-6"
       />
 
-      <div className="mx-auto max-w-5xl px-4 pb-28 pt-16 sm:px-6">
+      <div className="mx-auto max-w-5xl px-5 pb-24 pt-12 sm:px-6 sm:pb-28 sm:pt-16">
         {/* Header */}
         <header className="text-center">
-          <p className="ct-fade text-sm font-medium text-red-400">Get in touch</p>
+          <p className="ct-fade text-[11px] font-semibold uppercase tracking-[0.34em] text-[#d9b878]/85 sm:text-xs sm:tracking-[0.42em]">
+            Get in touch
+          </p>
           <h1
-            className="ct-fade mt-4 text-4xl leading-[1.15] tracking-wide text-[#ef6a73] drop-shadow-[0_0_30px_rgba(220,38,38,.4)] sm:text-5xl md:text-6xl"
+            className="ct-fade mt-4 text-3xl font-normal uppercase leading-[1.1] tracking-[0.12em] text-[#e11d2e] drop-shadow-[0_0_30px_rgba(220,38,38,.4)] sm:text-5xl md:text-6xl"
             style={{ ...HEAD, animationDelay: "100ms" }}
           >
             Speak with the living
           </h1>
-          <p className="ct-fade mx-auto mt-5 max-w-md text-base leading-relaxed text-zinc-400" style={{ animationDelay: "250ms" }}>
-            Questions about passes, the night or your booking? Send us a message and we'll get back to you.
+
+          {/* Ornate antique gold divider with star medallion */}
+          <div className="ct-fade mx-auto mt-5 flex w-full max-w-[14rem] items-center justify-center gap-3 sm:max-w-sm" style={{ animationDelay: "180ms" }} aria-hidden="true">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c99b49]/55 to-[#d4af37]/80" />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.35"
+              className="h-3.5 w-3.5 shrink-0 text-[#d9b878]/90 drop-shadow-[0_0_8px_rgba(212,175,55,0.4)] sm:h-4 sm:w-4"
+            >
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M12 2.5 14.9 19.7 4.2 8.9h15.6L9.1 19.7 12 2.5Z" />
+            </svg>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#c99b49]/55 to-[#d4af37]/80" />
+          </div>
+
+          <p className="ct-fade mx-auto mt-5 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base" style={{ animationDelay: "250ms" }}>
+            Questions about passes, the night or your booking? Send us a message and we&apos;ll get back to you.
           </p>
         </header>
 
-        <div className="ct-fade mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14" style={{ animationDelay: "400ms" }}>
+        <div className="ct-fade mt-12 grid grid-cols-1 items-start gap-10 sm:mt-14 sm:gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14" style={{ animationDelay: "400ms" }}>
           {/* Left: contact + form */}
           <section aria-labelledby="msg-title">
-            <h2 id="msg-title" className="text-2xl text-zinc-100 sm:text-3xl" style={HEAD}>Send a message</h2>
+            <h2 id="msg-title" className="text-xl font-normal uppercase tracking-[0.12em] text-[#f3ead8] sm:text-2xl" style={HEAD}>Send a message</h2>
 
-            <div className="mt-6 divide-y divide-white/10 border border-white/10 bg-black/30">
+            <div className="mt-5 divide-y divide-[#c99b49]/15 border border-[#c99b49]/25 bg-black/35 sm:mt-6">
               <Channel
                 href={`mailto:${EMAIL}`}
                 label="Email"
@@ -159,7 +180,7 @@ export default function Contact({ onSubmit }) {
               />
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-4 border border-white/10 bg-gradient-to-b from-red-950/25 to-black/30 p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="mt-4 border border-[#c99b49]/25 bg-gradient-to-b from-red-950/25 to-black/35 p-5 sm:p-8">
               <div className="space-y-5">
                 <div>
                   <label htmlFor="ct-name" className="mb-2 block text-sm font-medium text-zinc-300">Name</label>
@@ -185,7 +206,7 @@ export default function Contact({ onSubmit }) {
                   type="submit"
                   disabled={status === "sending"}
                   style={{ clipPath: "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)" }}
-                  className={`group relative inline-flex w-full cursor-pointer items-center justify-center gap-2.5 overflow-hidden bg-gradient-to-r from-[#8b1122] via-[#c8192f] to-[#a11224] px-8 py-4 text-sm font-semibold text-white outline-none transition-transform duration-300 ${EASE} active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none`}
+                  className={`group relative inline-flex w-full cursor-pointer items-center justify-center gap-2.5 overflow-hidden bg-gradient-to-r from-[#8b1122] via-[#c8192f] to-[#a11224] px-8 py-4 text-sm font-semibold text-white ring-1 ring-[#d4af37]/35 outline-none transition-transform duration-300 ${EASE} active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none`}
                 >
                   <span
                     aria-hidden="true"
@@ -193,9 +214,9 @@ export default function Contact({ onSubmit }) {
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
+                    className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-[#f3d999]/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
                   />
-                  <Icon className={`relative z-10 h-4 w-4 transition-transform duration-300 ${EASE} group-hover:translate-x-1 group-hover:-translate-y-0.5`}>
+                  <Icon className={`relative z-10 h-4 w-4 text-[#f3d999] transition-transform duration-300 ${EASE} group-hover:translate-x-1 group-hover:-translate-y-0.5`}>
                     <path d="m22 2-7 20-4-9-9-4Z" />
                     <path d="M22 2 11 13" />
                   </Icon>
@@ -209,9 +230,9 @@ export default function Contact({ onSubmit }) {
 
           {/* Right: FAQ */}
           <section aria-labelledby="faq-title">
-            <h2 id="faq-title" className="text-2xl text-zinc-100 sm:text-3xl" style={HEAD}>Frequently asked</h2>
+            <h2 id="faq-title" className="text-xl font-normal uppercase tracking-[0.12em] text-[#f3ead8] sm:text-2xl" style={HEAD}>Frequently asked</h2>
 
-            <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+            <div className="mt-5 divide-y divide-[#c99b49]/15 border-y border-[#c99b49]/25 sm:mt-6">
               {FAQS.map((faq, idx) => {
                 const open = openIndex === idx;
                 return (
@@ -223,15 +244,15 @@ export default function Contact({ onSubmit }) {
                         aria-expanded={open}
                         aria-controls={`faq-panel-${idx}`}
                         onClick={() => setOpenIndex(open ? null : idx)}
-                        className="group flex w-full items-center gap-4 px-4 py-4 text-left outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-red-400"
+                        className="group flex w-full items-center gap-4 px-4 py-4 text-left outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#d4af37]"
                       >
                         <span
                           aria-hidden="true"
-                          className={`h-2 w-2 shrink-0 rotate-45 transition-[transform,background-color,box-shadow] duration-500 ${EASE} motion-reduce:transition-none ${open ? "scale-125 bg-red-500 shadow-[0_0_12px_rgba(239,68,68,.9)]" : "bg-red-900 group-hover:bg-red-600"
+                          className={`h-2 w-2 shrink-0 rotate-45 transition-[transform,background-color,box-shadow] duration-500 ${EASE} motion-reduce:transition-none ${open ? "scale-125 bg-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,.85)]" : "bg-[#8a6a2e]/70 group-hover:bg-[#d4af37]"
                             }`}
                         />
-                        <span className={`text-sm font-semibold transition-colors duration-300 ${open ? "text-zinc-100" : "text-zinc-300 group-hover:text-zinc-100"}`}>{faq.question}</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`ml-auto h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-500 ${EASE} motion-reduce:transition-none ${open ? "rotate-180 text-red-400" : ""}`} aria-hidden="true">
+                        <span className={`text-sm font-semibold transition-colors duration-300 ${open ? "text-[#f3ead8]" : "text-zinc-300 group-hover:text-zinc-100"}`}>{faq.question}</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`ml-auto h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-500 ${EASE} motion-reduce:transition-none ${open ? "rotate-180 text-[#d4af37]" : ""}`} aria-hidden="true">
                           <path d="m6 9 6 6 6-6" />
                         </svg>
                       </button>
