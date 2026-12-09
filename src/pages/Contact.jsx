@@ -55,7 +55,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="relative z-10 mx-auto max-w-5xl px-4 pb-24 pt-12 sm:px-6">
+    <div className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6">
       {/* Header */}
       <div className="text-center">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-900/60 bg-red-950/30 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.26em] text-red-400">
@@ -78,8 +78,8 @@ export default function Contact() {
       {/* Main 2-column grid */}
       <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left: Social/Email cards + Message form */}
-        <div className="space-y-5 lg:col-span-5">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="space-y-5 lg:col-span-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
             {/* Instagram */}
             <a
               href="https://instagram.com"
@@ -113,7 +113,7 @@ export default function Contact() {
               </div>
               <div className="min-w-0">
                 <p className="text-[11px] text-zinc-400">Email us</p>
-                <p className="truncate text-xs font-semibold text-zinc-100">luciferevents1@gmail.com</p>
+                <p className="whitespace-nowrap text-xs font-semibold text-zinc-100">luciferevents1@gmail.com</p>
               </div>
             </a>
           </div>
@@ -181,7 +181,7 @@ export default function Contact() {
         </div>
 
         {/* Right: Frequently Asked */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <h2 className="mb-5 text-xl font-bold tracking-tight text-zinc-100 sm:text-2xl">
             <span className="text-red-500">Frequently</span> Asked
           </h2>
@@ -206,7 +206,7 @@ export default function Contact() {
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-300 ease-out ${
                         isOpen ? "rotate-180 text-red-400" : ""
                       }`}
                       aria-hidden="true"
@@ -214,11 +214,17 @@ export default function Contact() {
                       <path d="m6 9 6 6 6-6" />
                     </svg>
                   </button>
-                  {isOpen && (
-                    <div className="border-t border-red-950/40 px-5 pb-4 pt-3 text-xs leading-relaxed text-zinc-400">
-                      {faq.answer}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="border-t border-red-950/40 px-5 pb-4 pt-3 text-xs leading-relaxed text-zinc-400">
+                        {faq.answer}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
